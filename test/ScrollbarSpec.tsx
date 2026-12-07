@@ -13,7 +13,16 @@ describe('Scrollbar', () => {
       render(<Scrollbar />);
     });
 
-    expect(screen.getByRole('scrollbar')).to.have.class('rs-scrollbar');
+    expect(screen.getByRole('scrollbar', { hidden: true })).to.have.class('rs-scrollbar');
+  });
+
+  it('Should be hidden from assistive technology', async () => {
+    await act(async () => {
+      render(<Scrollbar />);
+    });
+
+    expect(screen.queryByRole('scrollbar')).to.equal(null);
+    expect(screen.getByRole('scrollbar', { hidden: true })).to.have.attr('aria-hidden', 'true');
   });
 
   it('Should render a vertical scrollbar', async () => {
@@ -21,7 +30,7 @@ describe('Scrollbar', () => {
       render(<Scrollbar vertical />);
     });
 
-    expect(screen.getByRole('scrollbar')).to.have.class('rs-scrollbar-vertical');
+    expect(screen.getByRole('scrollbar', { hidden: true })).to.have.class('rs-scrollbar-vertical');
   });
 
   it('Should render a scroll handle with correct width', async () => {
@@ -29,7 +38,7 @@ describe('Scrollbar', () => {
       render(<Scrollbar scrollLength={1000} length={100} />);
     });
 
-    expect(screen.getByRole('button').style.width).to.equal('10%');
+    expect(screen.getByRole('button', { hidden: true }).style.width).to.equal('10%');
   });
 
   it('Should trigger onMouseDown callback', async () => {
@@ -39,7 +48,7 @@ describe('Scrollbar', () => {
       render(<Scrollbar onMouseDown={onMouseDown} />);
     });
 
-    fireEvent.mouseDown(screen.getByRole('button'));
+    fireEvent.mouseDown(screen.getByRole('button', { hidden: true }));
 
     expect(onMouseDown).to.have.been.calledOnce;
   });
@@ -49,7 +58,7 @@ describe('Scrollbar', () => {
       render(<Scrollbar style={{ fontSize: 12 }} />);
     });
 
-    expect(screen.getByRole('scrollbar')).to.have.style('font-size', '12px');
+    expect(screen.getByRole('scrollbar', { hidden: true })).to.have.style('font-size', '12px');
   });
 
   it('Should update scroll handle position without triggering onScroll', async () => {
@@ -63,6 +72,6 @@ describe('Scrollbar', () => {
       ref.current?.onWheelScroll(100);
     });
 
-    expect(screen.getByRole('button').style.transform).to.equal('translate3d(10px, 0px, 0px)');
+    expect(screen.getByRole('button', { hidden: true }).style.transform).to.equal('translate3d(10px, 0px, 0px)');
   });
 });
