@@ -10,13 +10,20 @@ describe('ColumnResizeHandler', () => {
 
   it('Should output a handler', () => {
     render(<ColumnResizeHandler />);
-    expect(screen.getByRole('button')).to.have.class('rs-column-resize-spanner');
+    expect(screen.getByRole('button', { hidden: true })).to.have.class('rs-column-resize-spanner');
+  });
+
+  it('Should be hidden from assistive technology', () => {
+    render(<ColumnResizeHandler />);
+
+    expect(screen.queryByRole('button')).to.equal(null);
+    expect(screen.getByRole('button', { hidden: true })).to.have.attr('aria-hidden', 'true');
   });
 
   it('Should be 100 the `height` ', () => {
     render(<ColumnResizeHandler height={100} />);
 
-    expect(screen.getByRole('button')).to.style('height', '100px');
+    expect(screen.getByRole('button', { hidden: true })).to.style('height', '100px');
   });
 
   it('Should have a `left` style', () => {
@@ -26,7 +33,7 @@ describe('ColumnResizeHandler', () => {
       <ColumnResizeHandler defaultColumnWidth={columnWidth} columnLeft={columnLeft} />
     );
 
-    expect(screen.getByRole('button')).to.style('left', `${columnWidth + columnLeft + handlerLeft}px`);
+    expect(screen.getByRole('button', { hidden: true })).to.style('left', `${columnWidth + columnLeft + handlerLeft}px`);
   });
 
   it('Should call `onColumnResizeStart` callback ', done => {
@@ -36,6 +43,6 @@ describe('ColumnResizeHandler', () => {
 
     render(<ColumnResizeHandler onColumnResizeStart={doneOp} />);
 
-    fireEvent.mouseDown(screen.getByRole('button'));
+    fireEvent.mouseDown(screen.getByRole('button', { hidden: true }));
   });
 });
