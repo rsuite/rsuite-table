@@ -1267,6 +1267,7 @@ const Table = React.forwardRef(
           aria-rowcount={data.length + headerRowCount}
           aria-colcount={colCounts.current}
           aria-busy={loading}
+          id={id}
           {...rest}
           className={classes}
           style={styles}

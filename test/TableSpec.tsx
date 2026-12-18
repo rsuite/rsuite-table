@@ -19,6 +19,11 @@ describe('Table', () => {
     expect(screen.getByRole('grid')).to.have.class('rs-table');
   });
 
+  it('Should render the `id` on the table, which its scrollbars reference', () => {
+    render(<Table id="orders">test</Table>);
+    expect(screen.getByRole('grid')).to.have.attr('id', 'orders');
+  });
+
   describe('Row highlight', () => {
     const data = [
       { id: 0, name: 'First row' },

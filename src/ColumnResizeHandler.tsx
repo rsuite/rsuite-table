@@ -119,6 +119,7 @@ const ColumnResizeHandler = React.forwardRef(
       <div
         tabIndex={-1}
         role="button"
+        aria-hidden
         ref={ref}
         {...rest}
         className={classes}

@@ -226,6 +226,7 @@ const Scrollbar = React.forwardRef((props: ScrollbarProps, ref) => {
       aria-valuemin={0}
       aria-valuenow={valuenow}
       aria-orientation={vertical ? 'vertical' : 'horizontal'}
+      aria-hidden
       {...rest}
       ref={barRef}
       className={classes}
