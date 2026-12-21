@@ -3,46 +3,36 @@
 <!--start-code-->
 
 ```js
+import React from 'react';
+import { Table, Column, HeaderCell, Cell, ColumnGroup } from 'rsuite-table';
+import ArrowUpIcon from '@rsuite/icons/ArrowUp';
+import ArrowDownIcon from '@rsuite/icons/ArrowDown';
+import SortIcon from '@rsuite/icons/Sort';
+import 'rsuite-table/dist/css/rsuite-table.css';
 const data = mockUsers(20);
 
 const App = () => {
   const [sortColumn, setSortColumn] = React.useState('id');
   const [sortType, setSortType] = React.useState('asc');
-  const [loading, setLoading] = React.useState(false);
-
   const sortData = () => {
-    if (sortColumn && sortType) {
-      return data.sort((a, b) => {
-        let x = a[sortColumn];
-        let y = b[sortColumn];
-        if (typeof x === 'string') {
-          x = x.charCodeAt();
-        }
-        if (typeof y === 'string') {
-          y = y.charCodeAt();
-        }
-        if (sortType === 'asc') {
-          return x - y;
-        } else {
-          return y - x;
-        }
-      });
-    }
-    return data;
+    if (!sortColumn || !sortType) return data;
+    const order = sortType === 'asc' ? 1 : -1;
+    return [...data].sort(
+      (a, b) =>
+        order *
+        String(a[sortColumn]).localeCompare(String(b[sortColumn]), 'en', {
+          numeric: true,
+          sensitivity: 'base'
+        })
+    );
   };
 
-  const handleSortColumn = (sortColumn, sortType) => {
-    setLoading(true);
-
-    setTimeout(() => {
-      setLoading(false);
-      setSortColumn(sortColumn);
-      setSortType(sortType);
-    }, 500);
+  const handleSortColumn = (column, direction) => {
+    setSortColumn(column);
+    setSortType(direction);
   };
 
   const renderSortIcon = sortType => {
-    console.log(sortType);
     const iconStyle = { fontSize: 18 };
 
     if (sortType === 'asc') {
@@ -64,17 +54,13 @@ const App = () => {
       sortColumn={sortColumn}
       sortType={sortType}
       onSortColumn={handleSortColumn}
-      loading={loading}
-      onRowClick={data => {
-        console.log(data);
-      }}
     >
       <Column width={70} align="center" fixed sortable verticalAlign="middle">
-        <HeaderCell>Id</HeaderCell>
+        <HeaderCell>ID</HeaderCell>
         <Cell dataKey="id" />
       </Column>
 
-      <Column width={140} fixed sortable verticalAlign="middle">
+      <Column width={140} sortable verticalAlign="middle">
         <HeaderCell renderSortIcon={renderSortIcon}>
           First Name
           <p style={{ color: 'blue' }}>Custom sort icon</p>
@@ -85,13 +71,7 @@ const App = () => {
         <HeaderCell>Last Name</HeaderCell>
         <Cell dataKey="lastName" />
       </Column>
-      <ColumnGroup
-        header={'Address'}
-        fixed
-        align="center"
-        verticalAlign="middle"
-        groupHeaderHeight={30}
-      >
+      <ColumnGroup header={'Address'} align="center" verticalAlign="middle" groupHeaderHeight={30}>
         <Column width={200} sortable renderSortIcon={renderSortIcon}>
           <HeaderCell>
             City <span style={{ color: 'blue' }}>Custom sort icon</span>
@@ -117,7 +97,7 @@ const App = () => {
   );
 };
 
-ReactDOM.render(<App />);
+export default App;
 ```
 
 <!--end-code-->

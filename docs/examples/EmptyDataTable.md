@@ -3,17 +3,20 @@
 <!--start-code-->
 
 ```js
+import React from 'react';
+import { Table, Column, HeaderCell, Cell } from 'rsuite-table';
+import 'rsuite-table/dist/css/rsuite-table.css';
 const App = () => {
   return (
     <Table
       height={400}
       data={[]}
       renderEmpty={() => {
-        return <div className="rs-table-body-info">No data found / 数据为空 </div>;
+        return <div className="rs-table-body-info">No matching contacts. Try another search.</div>;
       }}
     >
       <Column width={70} align="center" fixed>
-        <HeaderCell>Id</HeaderCell>
+        <HeaderCell>ID</HeaderCell>
         <Cell dataKey="id" />
       </Column>
 
@@ -48,23 +51,23 @@ const App = () => {
       </Column>
 
       <Column width={200}>
-        <HeaderCell>Email</HeaderCell>
-        <Cell dataKey="email" />
+        <HeaderCell>Phone</HeaderCell>
+        <Cell dataKey="phone" />
       </Column>
 
       <Column width={200}>
-        <HeaderCell>Email</HeaderCell>
-        <Cell dataKey="email" />
+        <HeaderCell>Age</HeaderCell>
+        <Cell dataKey="age" />
       </Column>
 
       <Column width={200}>
-        <HeaderCell>Email</HeaderCell>
-        <Cell dataKey="email" />
+        <HeaderCell>Amount</HeaderCell>
+        <Cell dataKey="amount" />
       </Column>
     </Table>
   );
 };
-ReactDOM.render(<App />);
+export default App;
 ```
 
 <!--end-code-->

@@ -3,20 +3,14 @@
 <!--start-code-->
 
 ```js
+import React from 'react';
+import { Table, Column, HeaderCell, Cell } from 'rsuite-table';
+import 'rsuite-table/dist/css/rsuite-table.css';
 const App = () => {
   return (
-    <Table
-      bordered
-      cellBordered
-      height={400}
-      autoHeight
-      data={fakeDataForRowSpan}
-      onRowClick={data => {
-        console.log(data);
-      }}
-    >
+    <Table bordered cellBordered height={400} autoHeight data={fakeDataForRowSpan}>
       <Column width={60} fixed>
-        <HeaderCell>id</HeaderCell>
+        <HeaderCell>ID</HeaderCell>
         <Cell dataKey="id" />
       </Column>
       <Column
@@ -55,23 +49,15 @@ const App = () => {
         <HeaderCell>Company</HeaderCell>
         <Cell dataKey="company" />
       </Column>
-      <Column width={200}>
-        <HeaderCell>Company</HeaderCell>
-        <Cell dataKey="company" />
-      </Column>
-      <Column width={200}>
-        <HeaderCell>Company</HeaderCell>
-        <Cell dataKey="company" />
-      </Column>
-      <Column width={60} fixed="right">
-        <HeaderCell>id</HeaderCell>
-        <Cell dataKey="id" />
+      <Column width={220}>
+        <HeaderCell>Email</HeaderCell>
+        <Cell dataKey="email" />
       </Column>
     </Table>
   );
 };
 
-ReactDOM.render(<App />);
+export default App;
 ```
 
 <!--end-code-->

@@ -5,11 +5,17 @@ Demonstrates updating the scrollbar position after the data is updated.
 <!--start-code-->
 
 ```js
+import React from 'react';
+import { Table, Column, HeaderCell, Cell } from 'rsuite-table';
+import { Button, Toggle, Stack } from 'rsuite';
+import 'rsuite/dist/rsuite.min.css';
+import 'rsuite-table/dist/css/rsuite-table.css';
 const mockData = (length, start) => {
   const result = [];
   for (let i = 1; i <= length; i++) {
     result.push({
-      time: Date.now(),
+      time: new Date(Date.now() - i * 60000).toLocaleTimeString(),
+      ...createUser(start + i - 1),
       index: start + i
     });
   }
@@ -32,24 +38,24 @@ const App = () => {
           <Cell dataKey="index" />
         </Column>
         <Column width={columnWidth} align="center" resizable onResize={setColumnWidth}>
-          <HeaderCell>Resizable Column</HeaderCell>
+          <HeaderCell>Updated at</HeaderCell>
           <Cell dataKey="time" />
         </Column>
         <Column width={200} align="center">
-          <HeaderCell>Time 1</HeaderCell>
-          <Cell dataKey="time" />
+          <HeaderCell>Name</HeaderCell>
+          <Cell dataKey="name" />
         </Column>
         <Column width={200} align="center">
-          <HeaderCell>Time 2</HeaderCell>
-          <Cell dataKey="time" />
+          <HeaderCell>Email</HeaderCell>
+          <Cell dataKey="email" />
         </Column>
         <Column width={200} align="center">
-          <HeaderCell>Time 3</HeaderCell>
-          <Cell dataKey="time" />
+          <HeaderCell>City</HeaderCell>
+          <Cell dataKey="city" />
         </Column>
-        <Column minWidth={200} fixed="right" flexGrow={1}>
-          <HeaderCell>Time 4</HeaderCell>
-          <Cell dataKey="time" />
+        <Column minWidth={160} flexGrow={1}>
+          <HeaderCell>Company</HeaderCell>
+          <Cell dataKey="company" />
         </Column>
       </Table>
       <hr />
@@ -69,7 +75,7 @@ const App = () => {
         <Button
           appearance="primary"
           onClick={() => {
-            setDataNum(dataNum - 1);
+            setDataNum(Math.max(0, dataNum - 1));
           }}
         >
           Remove
@@ -87,18 +93,18 @@ const App = () => {
         <Button
           appearance="primary"
           onClick={() => {
-            setDataNum(dataNum * 0.8);
+            setDataNum(Math.floor(dataNum * 0.8));
             setStartIndex(startIndex + dataNum);
           }}
         >
-          Last Page
+          Load smaller batch
         </Button>
       </Stack>
     </div>
   );
 };
 
-ReactDOM.render(<App />);
+export default App;
 ```
 
 <!--end-code-->
@@ -108,6 +114,11 @@ ReactDOM.render(<App />);
 <!--start-code-->
 
 ```js
+import React from 'react';
+import { Table, Column, HeaderCell, Cell } from 'rsuite-table';
+import { Button, Stack } from 'rsuite';
+import 'rsuite/dist/rsuite.min.css';
+import 'rsuite-table/dist/css/rsuite-table.css';
 const data = mockUsers(18).map((item, index) => ({
   ...item,
   index: index + 1
@@ -128,7 +139,6 @@ const App = () => {
         rowKey="id"
         autoHeight
         bordered
-        width={700}
         rowClassName={rowData => {
           if (!rowData?.index) return '';
           return rowData?.index % 2 === 0 ? 'even' : 'odd';
@@ -136,11 +146,11 @@ const App = () => {
         shouldUpdateScroll={false}
       >
         <Column width={80} align="center" fixed>
-          <HeaderCell>Id</HeaderCell>
+          <HeaderCell>ID</HeaderCell>
           <Cell dataKey="id" />
         </Column>
 
-        <Column width={150} fixed resizable>
+        <Column width={150} resizable>
           <HeaderCell>First Name</HeaderCell>
           <Cell dataKey="firstName" />
         </Column>
@@ -161,20 +171,25 @@ const App = () => {
       </Table>
       <hr />
       <Stack spacing={10}>
+        <Button disabled={page === 1} onClick={() => setPage(page - 1)}>
+          Previous
+        </Button>
+        <span>
+          Page {page} of {Math.ceil(data.length / 5)}
+        </span>
         <Button
           appearance="primary"
-          onClick={() => {
-            setPage(page + 1);
-          }}
+          disabled={page >= Math.ceil(data.length / 5)}
+          onClick={() => setPage(page + 1)}
         >
-          Next Page
+          Next
         </Button>
       </Stack>
     </div>
   );
 };
 
-ReactDOM.render(<App />);
+export default App;
 ```
 
 <!--end-code-->

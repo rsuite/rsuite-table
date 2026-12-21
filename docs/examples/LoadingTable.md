@@ -3,6 +3,11 @@
 <!--start-code-->
 
 ```js
+import React from 'react';
+import { Table, Column, HeaderCell, Cell } from 'rsuite-table';
+import { Checkbox, Divider, Loader, Placeholder, HStack } from 'rsuite';
+import 'rsuite/dist/rsuite.min.css';
+import 'rsuite-table/dist/css/rsuite-table.css';
 const fakeData = mockUsers(20);
 
 const App = () => {
@@ -79,7 +84,7 @@ const App = () => {
         renderLoading={customLoader || usePlaceholder ? renderLoading : null}
       >
         <Column width={70} align="center" fixed>
-          <HeaderCell>Id</HeaderCell>
+          <HeaderCell>ID</HeaderCell>
           <Cell dataKey="id" />
         </Column>
 
@@ -114,25 +119,25 @@ const App = () => {
         </Column>
 
         <Column width={200}>
-          <HeaderCell>Email</HeaderCell>
-          <Cell dataKey="email" />
+          <HeaderCell>Phone</HeaderCell>
+          <Cell dataKey="phone" />
         </Column>
 
         <Column width={200}>
-          <HeaderCell>Email</HeaderCell>
-          <Cell dataKey="email" />
+          <HeaderCell>Age</HeaderCell>
+          <Cell dataKey="age" />
         </Column>
 
         <Column width={200}>
-          <HeaderCell>Email</HeaderCell>
-          <Cell dataKey="email" />
+          <HeaderCell>Amount</HeaderCell>
+          <Cell dataKey="amount" />
         </Column>
       </Table>
     </div>
   );
 };
 
-ReactDOM.render(<App />);
+export default App;
 ```
 
 <!--end-code-->

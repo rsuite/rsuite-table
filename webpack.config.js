@@ -72,7 +72,12 @@ module.exports = (_, argv = {}) => {
         },
         {
           test: /\.md$/,
-          loader: 'react-code-view/webpack-md-loader'
+          include: path.resolve(__dirname, 'docs/examples'),
+          use: ['react-code-view/webpack-md-loader', path.resolve(__dirname, 'docs/example-loader.cjs')]
+        },
+        {
+          test: /README\.md$/,
+          type: 'asset/source'
         },
         {
           test: /\.(woff|woff2|eot|ttf|svg)($|\?)/,

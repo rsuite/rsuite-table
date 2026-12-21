@@ -3,21 +3,25 @@
 <!--start-code-->
 
 ```js
-const data = mockTreeData({
-  limits: [2, 3, 3],
-  labels: layer => {
-    if (layer === 0) {
-      return faker.vehicle.manufacturer();
-    } else if (layer === 1) {
-      return faker.vehicle.fuel();
-    }
-    return faker.vehicle.vehicle();
-  },
-  getRowData: () => ({
-    price: faker.commerce.price({ min: 10000, max: 1000000, dec: 0, symbol: '$' }),
-    rating: faker.finance.amount({ min: 2, max: 5 })
-  })
-});
+import React from 'react';
+import { Table, Column, HeaderCell, Cell } from 'rsuite-table';
+import { Checkbox, Divider, HStack } from 'rsuite';
+import 'rsuite/dist/rsuite.min.css';
+import 'rsuite-table/dist/css/rsuite-table.css';
+const counts = [2, 3, 3];
+function vehicles(level = 0, parent = '') {
+  return Array.from({ length: counts[level] }, (_, i) => {
+    const value = parent + (i + 1);
+    return {
+      value,
+      label: ['Brand', 'Series', 'Model'][level] + ' ' + value,
+      price: '$' + (18000 + 2500 * i).toLocaleString('en-US'),
+      rating: 2 + (i % 4),
+      children: level < counts.length - 1 ? vehicles(level + 1, value + '-') : undefined
+    };
+  });
+}
+const data = vehicles();
 
 const App = () => {
   const [tree, setTree] = React.useState(true);
@@ -45,20 +49,8 @@ const App = () => {
         data={data}
         /** shouldUpdateScroll: whether to update the scroll bar after data update **/
         shouldUpdateScroll={false}
-        onExpandChange={(isOpen, rowData) => {
-          console.log(isOpen, rowData);
-        }}
-        renderTreeToggle={(icon, rowData) => {
-          if (rowData.children && rowData.children.length === 0) {
-            return <SpinnerIcon spin />;
-          }
-          return icon;
-        }}
-        onRowClick={rowData => {
-          console.log(rowData);
-        }}
       >
-        <Column flexGrow={1}>
+        <Column flexGrow={1} minWidth={230}>
           <HeaderCell>Vehicle 🚗</HeaderCell>
           <Cell dataKey="label" />
         </Column>
@@ -79,7 +71,7 @@ const App = () => {
   );
 };
 
-ReactDOM.render(<App />);
+export default App;
 ```
 
 <!--end-code-->

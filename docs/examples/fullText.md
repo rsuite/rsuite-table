@@ -3,7 +3,13 @@
 <!--start-code-->
 
 ```js
-const data = mockUsers(20);
+import React from 'react';
+import { Table, Column, HeaderCell, Cell } from 'rsuite-table';
+import 'rsuite-table/dist/css/rsuite-table.css';
+const data = mockUsers(20).map(user => ({
+  ...user,
+  note: user.firstName + ' requested a delivery update by email before the next shipment.'
+}));
 
 const App = () => {
   return (
@@ -15,8 +21,8 @@ const App = () => {
         </Column>
 
         <Column width={300} fullText verticalAlign="middle">
-          <HeaderCell>Avatar</HeaderCell>
-          <Cell dataKey="avatar" />
+          <HeaderCell>Contact note</HeaderCell>
+          <Cell dataKey="note" />
         </Column>
 
         <Column width={130} fullText>
@@ -43,7 +49,7 @@ const App = () => {
   );
 };
 
-ReactDOM.render(<App />);
+export default App;
 ```
 
 <!--end-code-->

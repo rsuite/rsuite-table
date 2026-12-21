@@ -1,39 +1,16 @@
 # rsuite-table
 
-A React table component.
+A React data grid for virtualized lists, tree data and editable tables.
+
+[Live examples](https://table.rsuitejs.com/) · [Getting started](https://table.rsuitejs.com/#installation) · [Search the API](https://table.rsuitejs.com/#api)
 
 [![npm][npm-badge]][npm] [![GitHub Actions][actions-svg]][actions-home] [![Coverage Status][coverage-badge]][coverage]
 
-## Features
+## Examples
 
-- Support virtualized.
-- Support fixed header, fixed column.
-- Support custom adjustment column width.
-- Support for custom cell content.
-- Support for displaying a tree form.
-- Support for sorting.
-- Support for expandable child nodes
-- Support for RTL
-
-## Preview
-
-- Fixed Column
-
-![](https://user-images.githubusercontent.com/1203827/51730134-4b87c500-20b1-11e9-8140-d0c1ee79bb7b.png)
-
-- Custom Cell
-
-![](https://user-images.githubusercontent.com/1203827/51730187-7eca5400-20b1-11e9-827f-60a7532923c9.png)
-
-- Tree Table
-
-![](https://user-images.githubusercontent.com/1203827/51730250-bb964b00-20b1-11e9-82e3-2391fbb6266b.png)
-
-- Expandable
-
-![](https://user-images.githubusercontent.com/1203827/51730456-86d6c380-20b2-11e9-8331-462fda0eeaa0.png)
-
-[More Examples](https://rsuitejs.com/en/components/table)
+- [Virtualize 10,000 rows](https://table.rsuitejs.com/#virtualized) or [expand a tree](https://table.rsuitejs.com/#tree).
+- [Sort data](https://table.rsuitejs.com/#sort), [edit rows](https://table.rsuitejs.com/#editable) and [customize cells](https://table.rsuitejs.com/#custom-cell).
+- [Fix columns](https://table.rsuitejs.com/#fixed-column), [resize columns](https://table.rsuitejs.com/#resizable) and [group headers](https://table.rsuitejs.com/#column-group).
 
 ## Install
 
@@ -50,49 +27,36 @@ pnpm add rsuite-table
 
 ## Usage
 
-```tsx
-import { Table, Column, HeaderCell, Cell } from 'rsuite-table';
-import 'rsuite-table/lib/less/index.less'; // or 'rsuite-table/dist/css/rsuite-table.css'
+Import the CSS once in your application. For a Less build, you can import
+`rsuite-table/lib/less/index.less` instead.
 
-const dataList = [
-  { id: 1, name: 'a', email: 'a@email.com', avartar: '...' },
-  { id: 2, name: 'b', email: 'b@email.com', avartar: '...' },
-  { id: 3, name: 'c', email: 'c@email.com', avartar: '...' }
+```tsx
+import React from 'react';
+import { Table, Column, HeaderCell, Cell } from 'rsuite-table';
+import 'rsuite-table/dist/css/rsuite-table.css';
+
+const products = [
+  { id: 1, product: 'Oak stool', stock: 14 },
+  { id: 2, product: 'Reading lamp', stock: 26 },
+  { id: 3, product: 'Task chair', stock: 8 }
 ];
 
-const ImageCell = ({ rowData, dataKey, ...rest }) => (
-  <Cell {...rest}>
-    <img src={rowData[dataKey]} width="50" />
-  </Cell>
-);
+function Inventory() {
+  return (
+    <Table data={products} rowKey="id" autoHeight>
+      <Column flexGrow={1} minWidth={136}>
+        <HeaderCell>Product</HeaderCell>
+        <Cell dataKey="product" />
+      </Column>
+      <Column width={110} align="right">
+        <HeaderCell>In stock</HeaderCell>
+        <Cell dataKey="stock" />
+      </Column>
+    </Table>
+  );
+}
 
-const App = () => (
-  <Table data={dataList}>
-    <Column width={100} sortable fixed resizable>
-      <HeaderCell>ID</HeaderCell>
-      <Cell dataKey="id" />
-    </Column>
-
-    <Column width={100} sortable resizable>
-      <HeaderCell>Name</HeaderCell>
-      <Cell dataKey="name" />
-    </Column>
-
-    <Column width={100} sortable resizable>
-      <HeaderCell>Email</HeaderCell>
-      <Cell>
-        {(rowData, rowIndex) => {
-          return <a href={`mailto:${rowData.email}`}>{rowData.email}</a>;
-        }}
-      </Cell>
-    </Column>
-
-    <Column width={100} resizable>
-      <HeaderCell>Avartar</HeaderCell>
-      <ImageCell dataKey="avartar" />
-    </Column>
-  </Table>
-);
+export default Inventory;
 ```
 
 ## API
@@ -109,9 +73,9 @@ const App = () => (
 | children                 | (components: { Cell, HeaderCell, Column, ColumnGroup }) => ReactNode \| ReactNode | Render props that receive parameterized Cell, HeaderCell, Column, and ColumnGroup components, making TypeScript usage more convenient. |
 | data \*                  | RowData[]                                                                         | Table data.                                                                                                                            |
 | defaultExpandAllRows     | boolean                                                                           | Expand all rows by default.                                                                                                            |
-| defaultExpandedRowKeys   | string[]                                                                          | Specify the initially expanded rows by their keys.                                                                                     |
-| defaultSortType          | 'desc' \| 'asc'                                                                   | Default sort type.                                                                                                                     |
-| expandedRowKeys          | string[]                                                                          | Specify the expanded rows by their keys (Controlled).                                                                                  |
+| defaultExpandedRowKeys   | (string \| number)[]                                                                          | Keys of initially expanded rows.                                                                                     |
+| defaultSortType          | 'desc' \| 'asc'                                                                   | Initial sort direction (default `desc`).                                                                                                                     |
+| expandedRowKeys          | (string \| number)[]                                                                          | Specify the expanded rows by their keys (Controlled).                                                                                  |
 | fillHeight               | boolean                                                                           | Force the table's height to match its parent container's height. Cannot be used with `autoHeight`.                                     |
 | headerHeight             | number (40)                                                                       | Table header height.                                                                                                                   |
 | height                   | number (200)                                                                      | Table height.                                                                                                                          |
@@ -137,7 +101,7 @@ const App = () => (
 | onHighlightedRowChange   | (rowKey: Key \| null, rowData: RowData, event: SyntheticEvent) => void              | Receive the next highlighted key and the row involved in the interaction.                                                              |
 | rowExpandedHeight        | number (100), (rowData?: RowData) => number                                       | Set the height of expanded rows.                                                                                                       |
 | rowHeight                | number (46), (rowData: RowData) => number                                         | Row height.                                                                                                                            |
-| rowKey                   | string ('key')                                                                    | Unique key for each row, derived from data.                                                                                            |
+| rowKey                   | string                                                                            | Field containing a unique row identifier. Required for tree data.                                                                                            |
 | rtl                      | boolean                                                                           | Enable right-to-left layout.                                                                                                           |
 | shouldUpdateScroll       | boolean, (event) => ({ x, y }) (true)                                             | Determine whether to update the scroll position after the table size changes.                                                          |
 | showHeader               | boolean (true)                                                                    | Display the table header.                                                                                                              |

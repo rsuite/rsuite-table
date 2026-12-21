@@ -3,6 +3,9 @@
 <!--start-code-->
 
 ```js
+import React from 'react';
+import { Table, Column, HeaderCell, Cell } from 'rsuite-table';
+import 'rsuite-table/dist/css/rsuite-table.css';
 class FixedColumnTable extends React.Component {
   constructor(props) {
     super(props);
@@ -13,17 +16,9 @@ class FixedColumnTable extends React.Component {
   render() {
     return (
       <div>
-        <Table
-          bordered
-          cellBordered
-          height={400}
-          data={this.state.data}
-          onRowClick={data => {
-            console.log(data);
-          }}
-        >
+        <Table bordered cellBordered height={400} data={this.state.data}>
           <Column width={70} align="center" fixed>
-            <HeaderCell>Id</HeaderCell>
+            <HeaderCell>ID</HeaderCell>
             <Cell dataKey="id" />
           </Column>
 
@@ -62,7 +57,7 @@ class FixedColumnTable extends React.Component {
   }
 }
 
-ReactDOM.render(<FixedColumnTable />);
+export default FixedColumnTable;
 ```
 
 <!--end-code-->

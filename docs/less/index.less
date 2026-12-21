@@ -1,56 +1,522 @@
 @import '~rsuite/styles/index.less';
 @import 'react-code-view/styles/react-code-view.css';
-
-@import '../components/Frame/styles.less';
-@import '../components/Logo/styles.less';
-@import '../components/Header/styles.less';
-
 @import '~rsuite-table-docs-theme';
 
-.btn-toolbar {
-  padding: 10px 0;
+:root {
+  --surface: #fff;
+  --ink: #101f3b;
+  --muted: #506484;
+  --line: #dfe6f1;
+  --soft: #f6f9fe;
+  --blue: #2059dc;
+  --active: #eaf1ff;
+  --rail: 245px;
+  --bar: 64px;
 }
-.icon-code:before {
-  content: '';
+body.rs-theme-dark {
+  color-scheme: dark;
+  --surface: #101827;
+  --ink: #eef4ff;
+  --muted: #acbdd9;
+  --line: #2a3851;
+  --soft: #172338;
+  --blue: #8ab5ff;
+  --active: #21395f;
 }
-
-//rewrite base color
-@base-color: #34c3ff;
-
-body {
-  background: #f5f8fa;
+body,
+.drawer {
+  background: var(--surface);
+  color: var(--ink);
+  font: 14px/1.6 -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
-
-.text-muted {
-  color: @B700;
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
 }
-
-.rs-sidebar {
+#app a {
+  text-decoration: none;
+  color: var(--blue);
+}
+#app a:hover {
+  color: var(--blue);
+  text-decoration: underline;
+}
+#app :focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+#app main:focus {
+  outline: none;
+}
+#app :is(.brand, .topbar a, .drawer a, .paths a) {
+  color: var(--ink);
+  text-decoration: none;
+}
+.topbar,
+.brand,
+.topbar button,
+.finder,
+.actions,
+.actions a,
+.install,
+.install button,
+.intro,
+.rcv-toolbar,
+.rcv-toolbar button,
+footer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.topbar {
+  height: var(--bar);
+  padding: 0 28px;
   position: fixed;
-  height: 100vh;
-  z-index: 3;
+  inset: 0 0 auto;
+  z-index: 100;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  gap: 24px;
 }
-
-.page-container {
-  padding-left: 260px;
-  transition: padding 0.5s;
-  &.container-full {
-    padding-left: 60px;
+.topbar a,
+.topbar button {
+  display: inline-flex;
+  font-size: 19px;
+  padding: 5px 0;
+}
+.topbar .brand {
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.8px;
+  margin-right: auto;
+}
+.brand svg {
+  background: #265cf3;
+  color: white;
+  padding: 6px;
+  border-radius: 8px;
+  width: 32px;
+  height: 32px;
+}
+.brand small,
+.kicker,
+.drawer h2 {
+  font-weight: 650;
+  letter-spacing: 0.09em;
+  line-height: 1.5;
+  font-size: 11px;
+  text-transform: uppercase;
+}
+.brand small {
+  border-radius: 6px;
+  padding: 3px 7px;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--blue);
+  background: var(--active);
+}
+.topbar .suite {
+  font-size: 14px;
+}
+#app .topbar :is(button, a):hover,
+.rcv-toolbar button:hover {
+  color: var(--blue);
+}
+#app .mobile {
+  display: none;
+}
+.skip {
+  position: fixed;
+  top: -100px;
+  z-index: 200;
+  background: var(--surface);
+  padding: 12px;
+}
+.skip:focus {
+  top: 6px;
+}
+.drawer {
+  position: fixed;
+  left: 0;
+  top: var(--bar);
+  margin: 0;
+  padding: 22px 15px;
+  width: var(--rail);
+  max-height: none;
+  height: calc(100dvh - var(--bar));
+  overflow: auto;
+  border: none;
+  border-right: 1px solid var(--line);
+}
+.drawer::backdrop {
+  background: #0f1f3e66;
+}
+.finder,
+.orders input,
+.orders select,
+.api input,
+.rcv-render input:not([type='checkbox']):not(.rs-input) {
+  margin: 0;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  padding: 8px 11px;
+  border-radius: 8px;
+  max-width: 100%;
+}
+.finder {
+  color: var(--muted);
+  gap: 7px;
+  cursor: text;
+}
+.finder input {
+  border: none;
+  background: transparent;
+  min-width: 0;
+  flex: 1;
+}
+.finder kbd {
+  background: var(--surface);
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font: 11px/1.5 monospace;
+  padding: 0 4px;
+}
+.drawer h2 {
+  margin: 26px 11px 8px;
+  color: var(--muted);
+}
+.drawer nav a {
+  display: block;
+  border-radius: 7px;
+  padding: 7px 11px;
+  margin-bottom: 2px;
+}
+#app .drawer nav a:hover {
+  background: var(--soft);
+}
+#app .drawer [aria-current='page'] {
+  background: var(--active);
+  font-weight: 600;
+  color: var(--blue);
+}
+#app main {
+  margin-left: var(--rail);
+  padding: calc(var(--bar) + 48px) clamp(30px, 4.5vw, 84px) 72px;
+}
+main > * {
+  max-width: 1120px;
+  margin-inline: auto;
+}
+.kicker {
+  color: var(--blue);
+  margin-bottom: 9px;
+}
+.intro {
+  justify-content: space-between;
+  gap: 32px;
+  margin-bottom: 28px;
+}
+h1 {
+  font-size: clamp(34px, 3.4vw, 50px);
+  line-height: 1.12;
+  letter-spacing: -0.048em;
+  font-weight: 720;
+  color: var(--ink);
+}
+.intro p,
+.instructions p,
+.tip,
+.api p,
+.rcv-markdown p {
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--muted);
+  margin: 13px 0 0;
+  max-width: 590px;
+}
+.install {
+  border: 1px solid var(--line);
+  background: var(--soft);
+  padding: 11px 14px;
+  border-radius: 10px;
+  gap: 24px;
+  flex-shrink: 0;
+}
+.install code,
+.api code {
+  background: none;
+  color: var(--ink);
+  font-size: 13px;
+  padding: 0;
+}
+.install button,
+.rcv-toolbar button {
+  color: var(--muted);
+  gap: 6px;
+  font-size: 13px;
+  padding: 2px;
+}
+.actions {
+  margin-top: -7px;
+  margin-bottom: 30px;
+}
+.actions a {
+  padding: 9px 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-weight: 550;
+}
+#app .actions a:first-child {
+  background: #235cea;
+  color: white;
+  border-color: #235cea;
+}
+.rcv-markdown > h3:first-child,
+.rcv-markdown:empty {
+  display: none;
+}
+.rcv-markdown p {
+  font-size: 14px;
+  margin: 16px 0;
+  max-width: 760px;
+}
+.rcv-markdown pre {
+  background: var(--soft);
+  color: var(--ink);
+  padding: 16px;
+  overflow: auto;
+}
+.examples .rcv-container {
+  border: 1px solid var(--line);
+  padding: 0;
+  border-radius: 15px;
+  box-shadow: 0 6px 24px #14357108;
+  margin-bottom: 22px;
+}
+.examples .rcv-render {
+  padding: 20px;
+  overflow-x: auto;
+}
+.examples .rcv-render:has(.rs-table-affix-header),
+.examples .rcv-render:has(.rs-table-affix-horizontal-scrollbar) {
+  overflow: visible;
+}
+.examples .rcv-toolbar {
+  justify-content: space-between;
+  background: var(--soft);
+  border-top: 1px solid var(--line);
+  padding: 11px 19px;
+  border-radius: 0 0 15px 15px;
+}
+.examples .rcv-editor {
+  margin: 0;
+  border-radius: 0 0 15px 15px;
+}
+.orders strong {
+  font-size: 18px;
+  letter-spacing: -0.4px;
+}
+.orders strong span {
+  color: var(--muted);
+  font-weight: 450;
+}
+.orders .rs-table {
+  font-variant-numeric: tabular-nums;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+}
+.orders .rs-table-cell-content {
+  display: flex;
+  align-items: center;
+}
+.orders .rs-table-body-row-wrapper .rs-table-cell-content[style*='text-align: right'] {
+  justify-content: flex-end;
+  padding-right: 18px;
+}
+.orders .rs-table-cell-header .rs-table-cell-content {
+  justify-content: flex-start;
+}
+.examples .rs-table-cell,
+.examples .rs-table-cell-group-fixed-left,
+.examples .rs-table-cell-group-fixed-right,
+.examples .rs-table {
+  border-color: var(--line);
+  background-color: var(--surface);
+  color: var(--ink);
+}
+.examples .rs-table-cell-header .rs-table-cell,
+.examples .rs-table-cell-header,
+.examples .rs-table-row-header,
+.examples .rs-table-column-group-header {
+  background: var(--soft);
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+.examples .rs-table-row:not(.rs-table-row-header):hover .rs-table-cell {
+  background: var(--soft);
+}
+.examples .rs-table-cell-group-fixed-left,
+.examples .rs-table-cell-group-fixed-right {
+  box-shadow: none;
+}
+.examples .rs-stack {
+  flex-wrap: wrap;
+  row-gap: 8px;
+}
+.examples .rcv-render button:not([class]) {
+  color: var(--blue);
+  padding: 3px 6px;
+}
+.paths {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+#app .paths a {
+  padding: 19px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  color: var(--muted);
+}
+#app .paths a:hover {
+  border-color: var(--blue);
+  background: var(--soft);
+}
+.paths strong {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--ink);
+  font-size: 16px;
+}
+.paths strong span {
+  float: right;
+  color: var(--blue);
+}
+.instructions,
+.api section {
+  margin-bottom: 25px;
+}
+.instructions h2,
+.api h2 {
+  font-size: 24px;
+  line-height: 1.4;
+  letter-spacing: -0.7px;
+  margin-bottom: 13px;
+}
+.api input {
+  width: 100%;
+  padding: 13px;
+}
+.tip,
+.api p {
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+.tip {
+  max-width: 1120px;
+}
+.reference {
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.reference table {
+  width: 100%;
+  min-width: 710px;
+  text-align: left;
+}
+.reference td,
+.reference th {
+  padding: 13px 17px;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+}
+.reference thead {
+  background: var(--soft);
+}
+.reference td:nth-child(2) {
+  width: 31%;
+  overflow-wrap: anywhere;
+}
+.reference th code {
+  color: var(--blue);
+}
+footer {
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  margin-top: 38px;
+  padding-top: 18px;
+}
+@media (max-width: 1150px) {
+  .intro {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .paths {
+    grid-template-columns: 1fr;
   }
 }
-
-.bg-gradient-orange {
-  background: linear-gradient(87deg, #fb6340 0, #fbb140 100%);
-}
-
-.bg-gradient-red {
-  background: linear-gradient(87deg, #f5365c 0, #f56036 100%);
-}
-
-.bg-gradient-green {
-  background: linear-gradient(87deg, #2dce89 0, #2dcecc 100%);
-}
-
-.bg-gradient-blue {
-  background: linear-gradient(87deg, #11cdef 0, #1171ef 100%);
+@media (max-width: 800px) {
+  #app .mobile {
+    display: flex;
+    padding: 8px;
+    font-size: 18px;
+  }
+  .topbar {
+    padding: 0 16px;
+    gap: 15px;
+  }
+  .drawer {
+    top: 0;
+    height: 100dvh;
+    width: min(310px, 90vw);
+    padding-top: 10px;
+  }
+  .drawer .mobile {
+    margin: 0 0 8px auto;
+  }
+  #app main {
+    margin-left: 0;
+    padding: 95px 18px 40px;
+  }
+  .topbar .suite {
+    display: none;
+  }
+  .examples .rcv-render {
+    padding: 12px;
+  }
+  .install {
+    padding: 9px;
+    gap: 8px;
+    justify-content: space-between;
+    max-width: 100%;
+    flex-wrap: wrap;
+  }
+  .install code {
+    font-size: 12px;
+  }
+  .orders strong {
+    width: 100%;
+  }
+  .orders input {
+    width: 130px;
+    flex: 1;
+    min-width: 108px;
+  }
+  .orders select {
+    width: 122px;
+  }
+  .examples .rcv-toolbar {
+    padding: 11px;
+  }
+  .examples .rcv-toolbar button {
+    font-size: 12px;
+  }
 }

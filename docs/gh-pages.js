@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-require-imports */
 var ghpages = require('gh-pages');
 var path = require('path');
 

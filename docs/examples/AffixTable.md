@@ -5,20 +5,15 @@ Affix the table header to the specified position on the page
 <!--start-code-->
 
 ```js
+import React from 'react';
+import { Table, Column, HeaderCell, Cell } from 'rsuite-table';
+import 'rsuite-table/dist/css/rsuite-table.css';
 const App = () => {
   return (
     <div>
-      <Table
-        height={400}
-        autoHeight
-        affixHeader
-        data={mockUsers(100)}
-        onRowClick={data => {
-          console.log(data);
-        }}
-      >
+      <Table height={400} autoHeight affixHeader={64} data={mockUsers(100)}>
         <Column width={70} align="center" resizable>
-          <HeaderCell>Id</HeaderCell>
+          <HeaderCell>ID</HeaderCell>
           <Cell dataKey="id" />
         </Column>
 
@@ -53,25 +48,25 @@ const App = () => {
         </Column>
 
         <Column width={200}>
-          <HeaderCell>Email</HeaderCell>
-          <Cell dataKey="email" />
+          <HeaderCell>Phone</HeaderCell>
+          <Cell dataKey="phone" />
         </Column>
 
         <Column width={200}>
-          <HeaderCell>Email</HeaderCell>
-          <Cell dataKey="email" />
+          <HeaderCell>Age</HeaderCell>
+          <Cell dataKey="age" />
         </Column>
 
         <Column width={200}>
-          <HeaderCell>Email</HeaderCell>
-          <Cell dataKey="email" />
+          <HeaderCell>Amount</HeaderCell>
+          <Cell dataKey="amount" />
         </Column>
       </Table>
     </div>
   );
 };
 
-ReactDOM.render(<App />);
+export default App;
 ```
 
 <!--end-code-->

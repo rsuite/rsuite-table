@@ -3,11 +3,18 @@
 <!--start-code-->
 
 ```js
+import React from 'react';
+import { Table, Column, HeaderCell, Cell } from 'rsuite-table';
+import { Button, Toggle } from 'rsuite';
+import 'rsuite/dist/rsuite.min.css';
+import 'rsuite-table/dist/css/rsuite-table.css';
 const rowKey = 'id';
 const ExpandCell = ({ rowData, dataKey, expandedRowKeys, onChange, ...props }) => (
   <Cell {...props}>
     <Button
       size="xs"
+      aria-label={'Toggle details for ' + rowData.firstName}
+      aria-expanded={expandedRowKeys.includes(rowData[rowKey])}
       onClick={() => {
         onChange(rowData);
       }}
@@ -20,7 +27,7 @@ const ExpandCell = ({ rowData, dataKey, expandedRowKeys, onChange, ...props }) =
 const data = mockUsers(20);
 
 const ExpandedTable = () => {
-  const [expandedRowKeys, setExpandedRowKeys] = React.useState([0]);
+  const [expandedRowKeys, setExpandedRowKeys] = React.useState([1]);
 
   const handleExpanded = (rowData, dataKey) => {
     let open = false;
@@ -48,9 +55,6 @@ const ExpandedTable = () => {
       data={data}
       rowKey={rowKey}
       expandedRowKeys={expandedRowKeys}
-      onRowClick={data => {
-        console.log(data);
-      }}
       renderRowExpanded={rowData => {
         return (
           <div>
@@ -63,7 +67,7 @@ const ExpandedTable = () => {
                 background: '#eee'
               }}
             >
-              <img src={rowData.avatar} style={{ width: 60 }} />
+              <img alt="" src={rowData.avatar} style={{ width: 60 }} />
             </div>
             <p>{rowData.email}</p>
             <p>{rowData.date}</p>
@@ -104,7 +108,7 @@ const ExpandedTable = () => {
   );
 };
 
-ReactDOM.render(<ExpandedTable />);
+export default ExpandedTable;
 ```
 
 <!--end-code-->

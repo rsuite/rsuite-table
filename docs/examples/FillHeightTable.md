@@ -5,6 +5,11 @@ Force the height of the table to be equal to the height of its parent container.
 <!--start-code-->
 
 ```js
+import React from 'react';
+import { Table, Column, HeaderCell, Cell } from 'rsuite-table';
+import { Checkbox, Divider, Input, HStack } from 'rsuite';
+import 'rsuite/dist/rsuite.min.css';
+import 'rsuite-table/dist/css/rsuite-table.css';
 const data = mockUsers(50);
 
 const App = () => {
@@ -35,16 +40,9 @@ const App = () => {
       </HStack>
       <hr />
       <div style={{ border: '1px solid red', height: `${height}rem` }}>
-        <Table
-          height={400}
-          fillHeight={fillHeight}
-          data={data}
-          onRowClick={data => {
-            console.log(data);
-          }}
-        >
+        <Table height={400} fillHeight={fillHeight} data={data}>
           <Column width={70} align="center">
-            <HeaderCell>Id</HeaderCell>
+            <HeaderCell>ID</HeaderCell>
             <Cell dataKey="id" />
           </Column>
 
@@ -79,25 +77,25 @@ const App = () => {
           </Column>
 
           <Column width={200}>
-            <HeaderCell>Email</HeaderCell>
-            <Cell dataKey="email" />
+            <HeaderCell>Phone</HeaderCell>
+            <Cell dataKey="phone" />
           </Column>
 
           <Column width={200}>
-            <HeaderCell>Email</HeaderCell>
-            <Cell dataKey="email" />
+            <HeaderCell>Age</HeaderCell>
+            <Cell dataKey="age" />
           </Column>
 
           <Column width={200}>
-            <HeaderCell>Email</HeaderCell>
-            <Cell dataKey="email" />
+            <HeaderCell>Amount</HeaderCell>
+            <Cell dataKey="amount" />
           </Column>
         </Table>
       </div>
     </div>
   );
 };
-ReactDOM.render(<App />);
+export default App;
 ```
 
 <!--end-code-->

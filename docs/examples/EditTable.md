@@ -3,12 +3,16 @@
 <!--start-code-->
 
 ```js
+import React from 'react';
+import { Table, Column, HeaderCell, Cell } from 'rsuite-table';
+import 'rsuite-table/dist/css/rsuite-table.css';
 const EditCell = ({ rowData, dataKey, onChange, ...props }) => {
   return (
     <Cell {...props}>
       {rowData.status === 'EDIT' ? (
         <input
-          className="input"
+          aria-label={dataKey}
+          style={{ width: '100%' }}
           defaultValue={rowData[dataKey]}
           onChange={event => {
             onChange && onChange(rowData.id, dataKey, event.target.value);
@@ -24,13 +28,14 @@ const EditCell = ({ rowData, dataKey, onChange, ...props }) => {
 const ActionCell = ({ rowData, dataKey, onClick, ...props }) => {
   return (
     <Cell {...props}>
-      <a
+      <button
+        type="button"
         onClick={() => {
           onClick && onClick(rowData.id);
         }}
       >
         {rowData.status === 'EDIT' ? 'Save' : 'Edit'}
-      </a>
+      </button>
     </Cell>
   );
 };
@@ -40,17 +45,13 @@ const fakeData = mockUsers(20);
 const App = () => {
   const [data, setData] = React.useState(fakeData);
   const handleChange = (id, key, value) => {
-    const nextData = clone(data);
-    nextData.find(item => item.id === id)[key] = value;
-
-    setData(nextData);
+    setData(rows => rows.map(row => (row.id === id ? { ...row, [key]: value } : row)));
   };
 
   const handleEditState = id => {
-    const nextData = clone(data);
-    const activeItem = nextData.find(item => item.id === id);
-    activeItem.status = activeItem.status ? null : 'EDIT';
-    setData(nextData);
+    setData(rows =>
+      rows.map(row => (row.id === id ? { ...row, status: row.status ? null : 'EDIT' } : row))
+    );
   };
 
   return (
@@ -78,7 +79,7 @@ const App = () => {
   );
 };
 
-ReactDOM.render(<App />);
+export default App;
 ```
 
 <!--end-code-->

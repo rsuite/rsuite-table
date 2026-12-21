@@ -1,0 +1,5 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": { "noEmit": true, "resolveJsonModule": true },
+  "include": ["**/*.tsx", "**/*.ts"]
+}

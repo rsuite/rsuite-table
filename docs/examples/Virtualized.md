@@ -1,10 +1,11 @@
 ### Virtualized
 
-Virtualize Long Lists
-
 <!--start-code-->
 
 ```js
+import React from 'react';
+import { Table, Column, HeaderCell, Cell } from 'rsuite-table';
+import 'rsuite-table/dist/css/rsuite-table.css';
 const data = mockUsers(10000);
 
 const ImageCell = ({ rowData, dataKey, ...props }) => (
@@ -20,7 +21,7 @@ const ImageCell = ({ rowData, dataKey, ...props }) => (
         display: 'inline-block'
       }}
     >
-      <img src={rowData.avatar} width="40" />
+      <img alt="" src={rowData.avatar} width="40" />
     </div>
   </Cell>
 );
@@ -29,25 +30,17 @@ const LargeListsTable = () => {
   const tableRef = React.useRef();
   return (
     <div>
-      <Table
-        virtualized
-        height={600}
-        data={data}
-        ref={tableRef}
-        onRowClick={data => {
-          console.log(data);
-        }}
-      >
+      <Table virtualized height={600} data={data} ref={tableRef}>
         {({ Column, HeaderCell, Cell }) => (
           <>
             <Column width={70} align="center" fixed>
-              <HeaderCell>Id</HeaderCell>
+              <HeaderCell>ID</HeaderCell>
               <Cell dataKey="id" />
             </Column>
 
             <Column width={80} align="center">
-              <HeaderCell>Avartar</HeaderCell>
-              <ImageCell dataKey="avartar" />
+              <HeaderCell>Avatar</HeaderCell>
+              <ImageCell dataKey="avatar" />
             </Column>
 
             <Column width={130} fullText>
@@ -76,17 +69,17 @@ const LargeListsTable = () => {
             </Column>
 
             <Column width={200} fullText>
-              <HeaderCell>phone</HeaderCell>
+              <HeaderCell>Phone</HeaderCell>
               <Cell dataKey="phone" />
             </Column>
 
             <Column width={200} fullText>
-              <HeaderCell>amount</HeaderCell>
+              <HeaderCell>Amount</HeaderCell>
               <Cell dataKey="amount" />
             </Column>
 
             <Column width={200} fullText>
-              <HeaderCell>age</HeaderCell>
+              <HeaderCell>Age</HeaderCell>
               <Cell dataKey="age" />
             </Column>
           </>
@@ -94,16 +87,16 @@ const LargeListsTable = () => {
       </Table>
       <button
         onClick={() => {
-          tableRef.current.scrollTop(10000);
+          tableRef.current.scrollTop(0);
         }}
       >
-        Scroll top
+        Back to top
       </button>
     </div>
   );
 };
 
-ReactDOM.render(<LargeListsTable />);
+export default LargeListsTable;
 ```
 
 <!--end-code-->

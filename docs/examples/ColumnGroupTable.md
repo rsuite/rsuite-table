@@ -3,10 +3,10 @@
 <!--start-code-->
 
 ```js
+import React from 'react';
+import { Table, Column, HeaderCell, Cell, ColumnGroup } from 'rsuite-table';
+import 'rsuite-table/dist/css/rsuite-table.css';
 const App = () => {
-  const [sortColumn, setSortColumn] = React.useState('id');
-  const [sortType, setSortType] = React.useState('asc');
-
   return (
     <Table
       classPrefix="rs-table"
@@ -14,73 +14,53 @@ const App = () => {
       cellBordered
       height={400}
       headerHeight={100}
-      data={fakeDataForColSpan}
-      sortColumn={sortColumn}
-      sortType={sortType}
-      onSortColumn={(sortColumn, sortType) => {
-        console.log(sortColumn, sortType);
-        setSortType(sortType);
-        setSortColumn(sortColumn);
-      }}
-      onRowClick={data => {
-        console.log(data);
-      }}
+      data={mockUsers(20)}
     >
-      <Column width={70} fixed align="center" verticalAlign="middle" sortable>
-        <HeaderCell>Id</HeaderCell>
+      <Column width={70} fixed align="center" verticalAlign="middle">
+        <HeaderCell>ID</HeaderCell>
         <Cell dataKey="id" />
       </Column>
 
       <ColumnGroup
         header={'Basic Info'}
-        fixed
         align="center"
         verticalAlign="middle"
         groupHeaderHeight={40}
       >
-        <Column width={120} resizable sortable>
-          <HeaderCell>firstName</HeaderCell>
+        <Column width={120} resizable>
+          <HeaderCell>First name</HeaderCell>
           <Cell dataKey="firstName" />
         </Column>
 
-        <Column width={120} resizable sortable>
-          <HeaderCell>lastName</HeaderCell>
+        <Column width={120} resizable>
+          <HeaderCell>Last name</HeaderCell>
           <Cell dataKey="lastName" />
         </Column>
 
-        <Column width={200} resizable sortable>
+        <Column width={200} resizable>
           <HeaderCell>Email</HeaderCell>
           <Cell dataKey="email" />
         </Column>
       </ColumnGroup>
-      <Column width={200} verticalAlign="middle" sortable>
+      <ColumnGroup header="Location" align="center">
+        <Column width={130} resizable>
+          <HeaderCell>City</HeaderCell>
+          <Cell dataKey="city" />
+        </Column>
+        <Column width={200} resizable>
+          <HeaderCell>Street</HeaderCell>
+          <Cell dataKey="street" />
+        </Column>
+      </ColumnGroup>
+      <Column width={200} verticalAlign="middle">
         <HeaderCell>Company</HeaderCell>
         <Cell dataKey="company" />
-      </Column>
-
-      <Column width={200} verticalAlign="middle" sortable>
-        <HeaderCell>Company</HeaderCell>
-        <Cell dataKey="company" />
-      </Column>
-      <Column width={200} verticalAlign="middle" sortable>
-        <HeaderCell>Company</HeaderCell>
-        <Cell dataKey="company" />
-      </Column>
-
-      <Column width={100} resizable colSpan={2} verticalAlign="middle" sortable>
-        <HeaderCell>City</HeaderCell>
-        <Cell dataKey="city" />
-      </Column>
-
-      <Column width={100} resizable sortable align="right" verticalAlign="bottom">
-        <HeaderCell>Street</HeaderCell>
-        <Cell dataKey="street" />
       </Column>
     </Table>
   );
 };
 
-ReactDOM.render(<App />);
+export default App;
 ```
 
 <!--end-code-->

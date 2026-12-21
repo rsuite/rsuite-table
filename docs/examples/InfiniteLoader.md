@@ -3,6 +3,9 @@
 <!--start-code-->
 
 ```js
+import React from 'react';
+import { Table, Column, HeaderCell, Cell } from 'rsuite-table';
+import 'rsuite-table/dist/css/rsuite-table.css';
 const InfiniteLoader = () => (
   <div
     style={{
@@ -61,7 +64,6 @@ const App = () => {
         setData(prev => [...prev, ...data]);
       });
     }
-    console.log(data.length, 'onScroll');
   };
 
   return (
@@ -87,7 +89,7 @@ const App = () => {
   );
 };
 
-ReactDOM.render(<App />);
+export default App;
 ```
 
 <!--end-code-->

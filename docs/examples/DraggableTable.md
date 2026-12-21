@@ -3,6 +3,9 @@
 <!--start-code-->
 
 ```js
+import React from 'react';
+import { Table, Column, HeaderCell, Cell } from 'rsuite-table';
+import 'rsuite-table/dist/css/rsuite-table.css';
 import { useDrag, useDrop, DndProvider } from 'react-dnd';
 import { HTML5Backend } from 'react-dnd-html5-backend';
 
@@ -98,9 +101,9 @@ function Row({ children, onDrag, id, rowData, ...rest }) {
 function sort(source, sourceId, targetId) {
   const nextData = source.filter(item => item.id !== sourceId);
   const dragItem = source.find(item => item.id === sourceId);
-  const index = nextData.findIndex(item => item.id === targetId);
+  const index = source.findIndex(item => item.id === targetId);
 
-  if (index === -1) {
+  if (index === -1 || !dragItem) {
     return source;
   }
 
@@ -120,11 +123,11 @@ function DraggableTable() {
   ]);
 
   const handleDragColumn = (sourceId, targetId) => {
-    setColumns(sort(columns, sourceId, targetId));
+    setColumns(previous => sort(previous, sourceId, targetId));
   };
 
   const handleDragRow = (sourceId, targetId) => {
-    setData(sort(data, sourceId, targetId));
+    setData(previous => sort(previous, sourceId, targetId));
   };
 
   return (
@@ -159,7 +162,7 @@ function DraggableTable() {
   );
 }
 
-ReactDOM.render(<DraggableTable />);
+export default DraggableTable;
 ```
 
 <!--end-code-->

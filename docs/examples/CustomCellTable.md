@@ -3,34 +3,24 @@
 <!--start-code-->
 
 ```js
-const BaseCell = React.forwardRef((props, ref) => {
-  const { children, rowData, ...rest } = props;
-  return (
-    <Cell
-      ref={ref}
-      rowData={rowData}
-      onDoubleClick={() => {
-        console.log(rowData);
-      }}
-      {...rest}
-    >
-      {children}
-    </Cell>
-  );
-});
-
+import React from 'react';
+import { Table, Column, HeaderCell, Cell } from 'rsuite-table';
+import { Popover, Whisper } from 'rsuite';
+import 'rsuite/dist/rsuite.min.css';
+import 'rsuite-table/dist/css/rsuite-table.css';
 const CheckCell = ({ rowData, onChange, checkedKeys, dataKey, ...props }) => {
   return (
-    <BaseCell {...props} style={{ padding: 0 }}>
+    <Cell {...props} style={{ padding: 0 }}>
       <div style={{ lineHeight: '46px' }}>
         <input
           type="checkbox"
+          aria-label={'Select row ' + rowData.id}
           value={rowData[dataKey]}
           onChange={onChange}
           checked={checkedKeys.some(item => item === rowData[dataKey])}
         />
       </div>
-    </BaseCell>
+    </Cell>
   );
 };
 
@@ -47,30 +37,17 @@ const NameCell = ({ rowData, dataKey, ...props }) => {
         <b>Company:</b> {rowData.company}{' '}
       </p>
       <p>
-        <b>Sentence:</b> {rowData.sentence}{' '}
+        <b>City:</b> {rowData.city}{' '}
       </p>
     </Popover>
   );
 
   return (
-    <BaseCell rowData={rowData} {...props}>
+    <Cell rowData={rowData} {...props}>
       <Whisper placement="top" speaker={speaker}>
-        <a>{rowData[dataKey].toLocaleString()}</a>
+        <button type="button">{rowData[dataKey]}</button>
       </Whisper>
-    </BaseCell>
-  );
-};
-
-const ActionCell = ({ rowData, dataKey, ...props }) => {
-  function handleAction() {
-    alert(`id:${rowData[dataKey]}`);
-    console.log(rowData, dataKey);
-  }
-
-  return (
-    <BaseCell {...props}>
-      <a onClick={handleAction}> Edit </a>|<a onClick={handleAction}> Remove </a>
-    </BaseCell>
+    </Cell>
   );
 };
 
@@ -80,16 +57,22 @@ const InputCell = React.memo(({ rowData, data, value, onChange, ...props }) => {
   }
 
   return (
-    <BaseCell {...props}>
-      <input value={data[rowData.id]} onChange={handleChange} />
-    </BaseCell>
+    <Cell {...props}>
+      <input
+        aria-label={'Email for ' + rowData.firstName}
+        value={data[rowData.id]}
+        onChange={handleChange}
+      />
+    </Cell>
   );
 });
 
 const data = mockUsers(1000);
 const App = () => {
   const [checkedKeys, setCheckedKeys] = React.useState([]);
-  const [emailList, setEmailList] = React.useState(data.map(item => item.email));
+  const [emailList, setEmailList] = React.useState(
+    Object.fromEntries(data.map(item => [item.id, item.email]))
+  );
 
   const handleCheckAll = React.useCallback(event => {
     const checked = event.target.checked;
@@ -110,7 +93,7 @@ const App = () => {
 
   const handleEmailChange = React.useCallback((id, value) => {
     setEmailList(prevEmailList => {
-      const nextMailList = [...prevEmailList];
+      const nextMailList = { ...prevEmailList };
       nextMailList[id] = value;
       return nextMailList;
     });
@@ -138,6 +121,7 @@ const App = () => {
           <div style={{ lineHeight: '40px' }}>
             <input
               type="checkbox"
+              aria-label="Select all rows"
               onChange={handleCheckAll}
               checked={checkedKeys.length === data.length}
             />
@@ -146,7 +130,7 @@ const App = () => {
         <CheckCell dataKey="id" checkedKeys={checkedKeys} onChange={handleCheck} />
       </Column>
       <Column width={columnWidths.id} align="center" resizable onResize={handleColumnResize}>
-        <HeaderCell>Id</HeaderCell>
+        <HeaderCell>ID</HeaderCell>
         <Cell dataKey="id" />
       </Column>
       <Column width={columnWidths.firstName} resizable onResize={handleColumnResize}>
@@ -155,77 +139,29 @@ const App = () => {
       </Column>
       <Column width={columnWidths.lastName} resizable onResize={handleColumnResize}>
         <HeaderCell>Last Name</HeaderCell>
-        <BaseCell dataKey="lastName" />
+        <Cell dataKey="lastName" />
       </Column>
 
       <Column width={columnWidths.email} resizable onResize={handleColumnResize}>
         <HeaderCell>Email</HeaderCell>
         <InputCell dataKey="email" data={emailList} onChange={handleEmailChange} />
       </Column>
-
-      <Column width={200}>
-        <HeaderCell>Action</HeaderCell>
-        <ActionCell dataKey="id" />
-      </Column>
     </Table>
   );
 };
 
-ReactDOM.render(<App />);
+export default App;
 ```
 
 <!--end-code-->
 
-Depending on your business scenario, you can define what you want to display in a cell, such as displaying a picture, like adding a few buttons, or displaying a text box that you can customize, and simply redefining the `Cell` component.
-
-For example, display a picture, define a `Imagecell` component:
+Use a function inside `Cell` for a simple transformation. Create a separate cell component when it needs interactive controls or a popover.
 
 ```js
-const ImageCell = ({ rowData, dataKey, ...props }) => (
-  <Cell {...props}>
-    <img src={rowData[dataKey]} width="50" />
-  </Cell>
-);
-```
-
-Use:
-
-```html
-<Column width="{200}">
-  <HeaderCell>Avartar</HeaderCell>
-  <ImageCell dataKey="avartar" />
+<Column width={200}>
+  <HeaderCell>Contact</HeaderCell>
+  <Cell>{row => <a href={'mailto:' + row.email}>{row.firstName}</a>}</Cell>
 </Column>
 ```
 
-The `children` property support function on `<Cell>` can get `rowData` to return a new `children`.
-
-Use:
-
-```html
-<Column width="{200}">
-  <HeaderCell>Date</HeaderCell>
-  <Cell>{rowData => rowData.date.toLocaleString()}</Cell>
-</Column>
-```
-
----
-
-**Custom row height**
-
-If you need to define row heights based on the content of your data in practical applications, you can use the following methods:
-
-```html
-<Table
-    rowHeight={(rowData) => {
-      if (rowData.firstName === 'Janis') {
-        return 30;
-      }
-    }}
-  >
-...
-</Table>
-```
-
-When used in conjunction with `renderRowExpanded`, it should be noted that the height returned in `rowHeight` needs to include the height of `renderRowExpanded`.
-
-Reference example https://github.com/rsuite/rsuite-table/issues/454#issuecomment-1756703149
+When combining a custom `rowHeight` function with `renderRowExpanded`, include the height of the expanded content in the result for open rows.

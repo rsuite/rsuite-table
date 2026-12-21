@@ -5,26 +5,21 @@ Affix the table horizontal scrollbar to the specified position on the page
 <!--start-code-->
 
 ```js
+import React from 'react';
+import { Table, Column, HeaderCell, Cell } from 'rsuite-table';
+import 'rsuite-table/dist/css/rsuite-table.css';
 const App = () => {
   return (
     <div>
-      <div style={{ height: 500 }}>
-        <hr />
-        <p style={{ textAlign: 'center' }}>⬇️ Scroll down the page ⬇️</p>
-        <hr />
-      </div>
       <Table
         height={400}
         autoHeight
-        affixHeader
+        affixHeader={64}
         affixHorizontalScrollbar
         data={mockUsers(100)}
-        onRowClick={data => {
-          console.log(data);
-        }}
       >
         <Column width={70} align="center" fixed resizable>
-          <HeaderCell>Id</HeaderCell>
+          <HeaderCell>ID</HeaderCell>
           <Cell dataKey="id" />
         </Column>
 
@@ -59,27 +54,24 @@ const App = () => {
         </Column>
 
         <Column width={200}>
-          <HeaderCell>Email</HeaderCell>
-          <Cell dataKey="email" />
+          <HeaderCell>Phone</HeaderCell>
+          <Cell dataKey="phone" />
         </Column>
 
         <Column width={200}>
-          <HeaderCell>Email</HeaderCell>
-          <Cell dataKey="email" />
+          <HeaderCell>Age</HeaderCell>
+          <Cell dataKey="age" />
         </Column>
 
         <Column width={200}>
-          <HeaderCell>Email</HeaderCell>
-          <Cell dataKey="email" />
+          <HeaderCell>Amount</HeaderCell>
+          <Cell dataKey="amount" />
         </Column>
       </Table>
-      <div style={{ height: 2000 }}>
-        <hr />
-      </div>
     </div>
   );
 };
-ReactDOM.render(<App />);
+export default App;
 ```
 
 <!--end-code-->

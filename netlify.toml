@@ -1,0 +1,6 @@
+[build]
+  command = "pnpm run check:docs && pnpm run build:docs"
+  publish = "assets"
+
+[build.environment]
+  NODE_VERSION = "22"

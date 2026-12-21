@@ -3,6 +3,14 @@
 <!--start-code-->
 
 ```js
+import React from 'react';
+import { Table, Column, HeaderCell, Cell } from 'rsuite-table';
+import { Checkbox, Button, ButtonGroup } from 'rsuite';
+import get from 'lodash/get';
+import isFunction from 'lodash/isFunction';
+import without from 'lodash/without';
+import 'rsuite/dist/rsuite.min.css';
+import 'rsuite-table/dist/css/rsuite-table.css';
 const CheckBoxCell = ({
   rowData,
   dataKey,
@@ -71,7 +79,7 @@ const App = () => {
   };
 
   const handleRowClick = () => {
-    const rowData = createUser(data.length + 1);
+    const rowData = createUser(data.length);
 
     setData([...data, rowData]);
   };
@@ -109,7 +117,7 @@ const App = () => {
           />
         </Column>
         <Column width={70} align="center" fixed>
-          <HeaderCell>Id</HeaderCell>
+          <HeaderCell>ID</HeaderCell>
           <Cell dataKey="id" />
         </Column>
         <Column width={130} fixed>
@@ -130,7 +138,7 @@ const App = () => {
   );
 };
 
-ReactDOM.render(<App />);
+export default App;
 ```
 
 <!--end-code-->

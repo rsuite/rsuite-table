@@ -3,7 +3,13 @@
 <!--start-code-->
 
 ```js
-const fakeData = mockUsers(20);
+import React from 'react';
+import { Table, Column, HeaderCell, Cell } from 'rsuite-table';
+import 'rsuite-table/dist/css/rsuite-table.css';
+const fakeData = mockUsers(20).map(user => ({
+  ...user,
+  street: user.street + ', Floor 2, West Building, Lakeside Business Park'
+}));
 
 const App = () => {
   const [data, setData] = React.useState(fakeData);
@@ -26,6 +32,7 @@ const App = () => {
         Reset
       </button>
       <select
+        aria-label="Word wrapping"
         value={wordWrap}
         onChange={e => {
           let value = e.target.value;
@@ -44,16 +51,9 @@ const App = () => {
         <option value="keep-all">keep-all</option>
       </select>
       <hr />
-      <Table
-        wordWrap={wordWrap}
-        height={400}
-        data={data}
-        onRowClick={data => {
-          console.log(data);
-        }}
-      >
+      <Table wordWrap={wordWrap} height={400} data={data}>
         <Column width={70} align="center" fixed>
-          <HeaderCell>Id</HeaderCell>
+          <HeaderCell>ID</HeaderCell>
           <Cell dataKey="id" />
         </Column>
 
@@ -91,7 +91,7 @@ const App = () => {
   );
 };
 
-ReactDOM.render(<App />);
+export default App;
 ```
 
 <!--end-code-->

@@ -3,17 +3,20 @@
 <!--start-code-->
 
 ```js
+import React from 'react';
+import { Table, Column, HeaderCell, Cell } from 'rsuite-table';
+import 'rsuite-table/dist/css/rsuite-table.css';
 const data = mockUsers(20);
 
 const CustomColumn = React.forwardRef((props, ref) => {
-  return <Column ref={ref} sortable align="center" flexGrow={1} fullText {...props} />;
+  return <Column ref={ref} align="center" flexGrow={1} fullText {...props} />;
 });
 
 const App = () => {
   return (
     <Table height={400} data={data}>
       <CustomColumn align="left">
-        <HeaderCell>Id</HeaderCell>
+        <HeaderCell>ID</HeaderCell>
         <Cell dataKey="id" />
       </CustomColumn>
 
@@ -42,7 +45,7 @@ const App = () => {
   );
 };
 
-ReactDOM.render(<App />);
+export default App;
 ```
 
 <!--end-code-->
